@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+*{
+  margin: 0;
+}
+body {
+  margin: 0;
+  font-family: "instrument sans", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+

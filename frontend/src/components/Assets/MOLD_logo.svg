@@ -1,0 +1,11 @@
+<svg width="65" height="65" viewBox="0 0 65 65" xmlns="http://www.w3.org/2000/svg">
+  <rect width="65" height="65" fill="none"/>
+  <text x="50%" y="55%" text-anchor="middle"
+        font-family="Arial Black, Impact, sans-serif"
+        font-size="48"
+        fill="#000000">M</text>
+  <text x="72%" y="58%" text-anchor="start"
+        font-family="Arial, sans-serif"
+        font-size="20"
+        fill="#000000">old</text>
+</svg>

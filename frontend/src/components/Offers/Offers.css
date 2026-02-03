@@ -1,0 +1,82 @@
+.Offers {
+    width: 75%;
+    height: 60vh;
+    display: flex;
+    padding: 0px 140px;
+    margin: auto;
+    
+    background-color: #F6F6F6;
+    background: linear-gradient(180deg,
+            rgb(246, 218, 218) 0%,
+            rgb(201, 151, 151) 60%);
+    
+}
+
+.Offers-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.Offers-left h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.Offers-left p {
+    font-size: 18px;
+    margin-bottom: 30px;
+
+}
+
+.Offers-left button {
+    width: 150px;
+    height: 45px;
+    background-color: #171717;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.Offers-right {
+    margin: auto;
+    width: 350px;
+    height: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+   
+    transition: transform 0.3s ease;
+    
+}
+
+.Offers-right:hover {
+    transform: translateY(-5px);
+}
+
+.Offers-right img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    transition: opacity 0.4s ease;
+}
+
+.Offers-right .back {
+    opacity: 0;
+}
+
+.Offers-right:hover .back {
+    opacity: 1;
+}
+
+.Offers-right:hover .front {
+    opacity: 0;
+}
+
+

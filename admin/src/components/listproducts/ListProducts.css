@@ -1,0 +1,28 @@
+.list-products{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 30px 50px;
+    max-width: 1200px;
+    margin: 20px 30px;
+    border-radius: 10px;
+    background: rgb(246, 244, 244);
+    font-family: "instrument sans", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    
+}
+
+.list-product-main{
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr 1fr 1fr 1fr 1fr;
+    align-items: center; 
+    gap: 20px;
+}
+
+.product_image{
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+
+}
