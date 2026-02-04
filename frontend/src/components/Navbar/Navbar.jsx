@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react'
+import React, { useState, useContext, useEffect, useRef } from 'react'
 import './Navbar.css'
 import Logo from '../Assets/MOLD_Logo_1.png'
 import Cart_icon from '../Assets/cart_icon.png'
@@ -10,16 +10,45 @@ import { ShopContext } from '../../Context/ShopContext'
 const Navbar = () => {
   const [Menu,setMenu] = useState('shop');
   const {CartItem} = useContext(ShopContext);
+  const [showLogoutDropdown, setShowLogoutDropdown] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowLogoutDropdown(false);
+      }
+    };
+
+    if (showLogoutDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+      };
+    }
+  }, [showLogoutDropdown]);
 
   const getTotalCartItems = () => {
     let total = 0;
-    for (const item in CartItem) {
-      if (CartItem[item] > 0) {
-        total += CartItem[item];
+    if (CartItem) {
+      for (const item in CartItem) {
+        if (CartItem[item] > 0) {
+          total += CartItem[item];
+        }
       }
     }
     return total;
   }
+
+  const handleLogout = () => {
+    localStorage.removeItem("auth-token");
+    setShowLogoutDropdown(false);
+    window.location.replace('/');
+  };
+
+  const toggleLogoutDropdown = () => {
+    setShowLogoutDropdown(!showLogoutDropdown);
+  };
 
   return (
     <div className='navbar'>
@@ -33,15 +62,31 @@ const Navbar = () => {
         
       </div>
       <ul className="nav-menu">
-        <li onClick={()=>{setMenu('Shop')}}><Link style={{ textDecoration:'none' ,color:'black'}}to='/'>Shop</Link> {Menu==='Shop'&&<hr/>}</li>
-        <li onClick={()=>{setMenu('Jacket')}}><Link style={{ textDecoration:'none', color:'black'}}to='/Jacket'>Jacket </Link>{Menu==='Jacket'?<hr/>:<></>}</li>
-        <li onClick={()=>{setMenu('Tshirt')}}><Link style={{ textDecoration:'none',color:'black' }}to = '/Tshirt'>Tshirt</Link> {Menu==='Tshirt'?<hr/>:<></>}</li>
-        <li onClick={()=>{setMenu('Hoody')}}><Link style={{ textDecoration:'none',color:'black' }}to ='/Hoody'>Hoody</Link> {Menu==='Hoody'?<hr/>:<></>}</li>
-        <li onClick={()=>{setMenu('Pant')}}><Link style={{textDecoration:'none', color:'black'}}to = '/Pant'>Pant</Link> {Menu==='Pant' && <hr/>}</li>
+        <li onClick={()=>{setMenu('shop')}}><Link style={{ textDecoration:'none' ,color:'black'}}to='/'>Shop</Link> {Menu==='shop'&&<hr/>}</li>
+        <li onClick={()=>{setMenu('jacket')}}><Link style={{ textDecoration:'none', color:'black'}}to='/jacket'>Jacket </Link>{Menu==='jacket'?<hr/>:<></>}</li>
+        <li onClick={()=>{setMenu('tshirt')}}><Link style={{ textDecoration:'none',color:'black' }}to = '/tshirt'>Tshirt</Link> {Menu==='tshirt'?<hr/>:<></>}</li>
+        <li onClick={()=>{setMenu('hoody')}}><Link style={{ textDecoration:'none',color:'black' }}to ='/hoody'>Hoody</Link> {Menu==='hoody'?<hr/>:<></>}</li>
+        <li onClick={()=>{setMenu('pant')}}><Link style={{textDecoration:'none', color:'black'}}to = '/pant'>Pant</Link> {Menu==='pant'?<hr/>:<></>}</li>
         
       </ul>
       <div className='nav-login-cart'>
-        <Link to='/login'><img src={Login_icon} alt="Login" className="nav-login-icon"/></Link>
+        {localStorage.getItem("auth-token") 
+        ? <div className="nav-login-container" ref={dropdownRef}>
+            <img 
+              src={Login_icon} 
+              alt="Account" 
+              className="nav-login-icon"
+              onClick={toggleLogoutDropdown}
+              style={{ cursor: 'pointer' }}
+            />
+            {showLogoutDropdown && (
+              <div className="logout-dropdown">
+                <button onClick={handleLogout}>Logout</button>
+              </div>
+            )}
+          </div>
+        : <Link to='/login'><img src={Login_icon} alt="Login" className="nav-login-icon"/></Link>
+        }
         <Link to='/Cart'><img src={Cart_icon} alt="Cart"/></Link>
         <div className="nav-cart-count">{getTotalCartItems()}</div>
       </div>

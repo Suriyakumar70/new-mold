@@ -4,10 +4,14 @@ import { ShopContext } from "../Context/ShopContext";
 import dropdown_icon from '../components/Assets/dropdown_icon.png';
 import Item from '../components/Items/Item';
 
+
 const ShopCategory = (props) => {
   const {all_product}= useContext(ShopContext);
   const [visibleCount, setVisibleCount] = useState(10);
-  const filteredProducts = all_product.filter(item => item.category === props.category);
+  const categoryKey = (props.category || '').toLowerCase();
+  const filteredProducts = (all_product || []).filter(
+    item => (item.category || '').toLowerCase() === categoryKey
+  );
   return (
     <div className='Shop-category'>
       <img src={props.banner} alt="" />

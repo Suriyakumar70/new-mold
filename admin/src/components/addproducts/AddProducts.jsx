@@ -11,7 +11,7 @@ const AddProducts = () => {
     name:"",
     old_price:"",
     new_price:"",
-    category:"Jacket",
+    category:"jacket",
     image:""
   });
 
@@ -98,11 +98,11 @@ const AddProducts = () => {
         <p>Category</p>
         <select value={productData.category} onChange={handleInputChange} name="category" className="addproduct-select">
           <option value="">Select Category</option>
-          <option value="Jacket">Jacket</option>
-          <option value="Hoody">Hoody</option>
-          <option value="T-Shirt">T-Shirt</option>
-          <option value="Jeans">Jeans</option>
-          <option value="Accessories">Accessories</option>
+          <option value="jacket">Jacket</option>
+          <option value="hoody">Hoody</option>
+          <option value="tshirt">TShirt</option>
+          <option value="pant">Pant</option>
+          <option value="accessories">Accessories</option>
         </select>
       </div>
       <div className='addproduct-imagefield'>

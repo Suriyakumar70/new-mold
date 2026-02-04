@@ -28,7 +28,7 @@ function App() {
           <Route path='Hoody' element={<ShopCategory banner={Tshirt_banner} category = 'Hoody'/>}/>
           <Route path="Product/:ProductId" element={<Product />} />
           <Route path='Cart' element={<Cart/>}/>
-          <Route path='Login' element={<Login/>}/>
+          <Route path='login' element={<Login/>}/>
         </Routes>
         <Footer/>
         </BrowserRouter>

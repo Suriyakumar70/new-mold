@@ -8,7 +8,7 @@ const Offers = () => {
   const navigate = useNavigate();
 
   const handleShopNow = () => {
-    navigate('/Product/36');
+    navigate(''); // Change this ID to match your offer product
     window.scrollTo(0, 0);
   };
 
@@ -20,8 +20,8 @@ const Offers = () => {
         <button onClick={handleShopNow}>Shop Now</button>
       </div>
       <div className='Offers-right'>
-        <img src={offerImage_1} alt="" className='front' onClick={handleShopNow} style={{cursor: 'pointer'}}/>
-        <img src={offerImage_2} alt="" className='back' onClick={handleShopNow} style={{cursor: 'pointer'}}/>
+        <img src={offerImage_1} alt="" className='front' onClick={handleShopNow }/>
+        <img src={offerImage_2} alt="" className='back' onClick={handleShopNow}/>
       </div>
     </div>
   )

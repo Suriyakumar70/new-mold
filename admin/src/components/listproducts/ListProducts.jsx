@@ -13,6 +13,15 @@ const ListProducts = () => {
     .then(data=>{setAllproducts(data)})
   }
 
+  const handleRemoveProduct = async (id) => {
+    await fetch('http://localhost:4000/removeproduct', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    fetchAllProducts();
+  };
+
   useEffect(()=>{
     fetchAllProducts();
   },[])
@@ -38,7 +47,12 @@ const ListProducts = () => {
               <p>{product.category}</p>
               <p>Rs. { product.old_price}</p>
               <p>Rs. { product.new_price}</p>
-              <img src={cancel_icon} alt="Remove" className='remove-product-icon' />
+              <img
+                src={cancel_icon}
+                alt="Remove"
+                className='remove-product-icon'
+                onClick={() => handleRemoveProduct(product.id)}
+              />
             </div>
           
           )

@@ -6,18 +6,26 @@ const jwt = require("jsonwebtoken");
 const multer = require("multer");
 const path = require("path");
 const cors = require("cors");
+const { type } = require("os");
 require("dotenv").config();
 
 app.use(express.json());
 app.use(cors());
 
-const mongoURI = process.env.MONGO_URI || "mongodb://localhost:27017/mold_project";
+const mongoURI = process.env.MONGO_URI;
 
-mongoose.connect(mongoURI)
+if (!mongoURI) {
+	console.error("ERROR: MONGO_URI is not set in .env file");
+	process.exit(1);
+}
+
+mongoose.connect(mongoURI, { 
+	serverSelectionTimeoutMS: 5000,
+	socketTimeoutMS: 45000,
+})
 	.then(() => console.log("MongoDB connected successfully"))
 	.catch((err) => {
 		console.log("MongoDB connection error: " + err.message);
-		console.log("Please verify your connection string and credentials in MongoDB Atlas");
 	});
 
 // Schema for creating products
@@ -111,12 +119,140 @@ app.get('/newcollection',async (req,res)=>{
     res.send(newcollection);
 })
 
+//creating popular items endpoint
 app.get('/popularitems',async (req,res)=>{
-    let products = await Product.find({});
-    let popularitems = products.slice(1).slice(0,8);
+    let products = await Product.find({category:'jacket'});
+    let popularitems = products.slice(1).slice(0,4);
     console.log("Popularitems feteched");
     res.send(popularitems);
 })
+
+//creating adding products
+
+app.post('/addproducts',async(req,res)=>{
+    console.log(req.body);
+})
+
+
+//schema
+
+const Users = mongoose.model('User',{
+    name:{
+        type:String,
+    },
+    email:{
+        type:String,
+        unique:true,
+    },
+    password:{
+        type:String,
+    },
+    cartDate:{
+        type:Object,
+    },
+    date:{
+        type:Date,
+        default:Date.now,
+    }
+})
+
+
+//creating endpoint for registered user
+
+app.post('/signup', async(req,res)=>{
+    let check = await Users.findOne({email:req.body.email});
+    if (check){
+        return res.status(400).json({success:false,errors:"existing email"})
+    }
+    let cart = {};
+    for (let i=0;i<300;i++){
+        cart[i]=0;
+    }
+    const use = new Users({
+        name:req.body.name,
+        email:req.body.email,
+        password:req.body.password,
+        cartDate:cart,
+    })
+    await use.save();
+
+    const data = {
+        user:{
+            id:use.id
+        }
+    }
+    const token = jwt.sign(data,'secret_ecom');
+    res.json({success:true,token:token})
+})
+
+
+//creating endpoint for login user
+
+app.post('/login', async(req,res)=>{
+    let user = await Users.findOne({email:req.body.email});
+    if(user){
+        const passCompare = req.body.password===user.password;
+        if (passCompare){
+            const data = {
+                user:{
+                    id:user.id
+                }
+            }
+            const token = jwt.sign(data,'secret_ecom');
+            res.json({success:true,token:token});
+        }
+        else{
+            return res.status(400).json({success:false,errors:"invalid credentials"})
+        }
+    }
+    else{
+        return res.status(400).json({success:false,errors:"wrong email"})
+    }
+})
+
+//creating middle wear to fetch user
+const fetchuser = (req,res,next)=>{
+    const token = req.header('auth-token');
+    if (!token){
+        return res.status(401).json({success:false,errors:"please authenticate using valid token"})
+    }
+    try {
+        const data = jwt.verify(token, 'secret_ecom');
+        req.user = data.user;
+        next();
+    } catch (error) {
+        return res.status(401).json({success:false,errors:"please authenticate using valid token"})
+    }
+}   
+
+//create cart item endpoint
+
+app.post('/addCartItem',fetchuser,async(req,res)=>{
+    let userData = await Users.findOne({_id:req.user.id});
+    userData.cartDate[req.body.itemId] +=1;
+    await Users.findOneAndUpdate({_id:req.user.id},{cartDate:userData.cartDate});
+    res.send({success:true});
+
+})
+
+//create remove cart item endpoint
+
+app.post ('/removeCartItem',fetchuser,async(req,res)=>{
+    let userData = await Users.findOne({_id:req.user.id});
+    if(userData.cartDate[req.body.itemId] > 0)
+    userData.cartDate[req.body.itemId] -=1;
+    await Users.findOneAndUpdate({_id:req.user.id},{cartDate:userData.cartDate});
+    res.send({success:true});
+})
+
+
+//creating get user cart endpoint
+app.post('/getusercart',fetchuser,async(req,res)=>{
+    let userData = await Users.findOne({_id:req.user.id});
+    res.send(userData.cartDate);
+})
+
+
 
 app.listen(port,(error)=>{
     if (!error) {
