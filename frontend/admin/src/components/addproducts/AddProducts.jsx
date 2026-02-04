@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import './addproducts.css'
+import './AddProducts.css'
 import upload_image from '../../assets/upload_area.svg'
 
 
